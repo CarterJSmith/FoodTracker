@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Food Usage</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/mainstyle.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-brand">
+            <h1>FoodTracker</h1>
+        </div>
+        <div class="navbar-user">
+            <button type="button" class="btn btn-sm btn-outline" onclick="location.href='{% url 'logout' %}'">Logout</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-content">
+                <h2>Log Daily Food Usage</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 1rem">
+                        <div>
+                            <label>Food Item</label>
+                            {{ form.food_item }}
+                        </div>
+                        <div>
+                            <label>Quantity</label>
+                            {{ form.quantity }}
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 0;">
+                        <button type="submit" class="btn btn-primary">Submit Log</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="page-header">
+            <h3>Food Logged Today</h3>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Unit Type</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in food_usage reversed %}
+                            <tr>
+                                <td class="font-medium">{{ item.food_item }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td><span class="badge">{{ item.food_item.unit_type.code }}</span></td>
+                                <td>{{ item.date_used }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="empty-state">No items added yet.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

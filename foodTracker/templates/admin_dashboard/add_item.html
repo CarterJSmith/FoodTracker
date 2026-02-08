@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Daily Food Usage</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/mainstyle.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-brand">
+            <h1>FoodTracker</h1>
+        </div>
+        <div class="navbar-user">
+            <span>Admin Panel</span>
+        </div>
+    </header>
+
+    <div class="main-container container-narrow">
+        <div class="card">
+            <div class="card-content">
+                <div class="page-header">
+                    <h2>Log Daily Food Usage</h2>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+
+                    <label>Food Item</label>
+                    {{ form.food_item }}
+
+                    <label>Quantity</label>
+                    {{ form.quantity }}
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                        <button type="button" class="btn btn-secondary" onclick="location.href='{% url 'admin_dashboard' %}'">Back</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
