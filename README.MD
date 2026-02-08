@@ -26,11 +26,11 @@ Admin / Super User
 * Password: 1234
 
 Manager
-* Username: Manager
+* Username: manager
 * Password: 1234
 
 Employee
-* Username: Employee
+* Username: employee
 * Password: 1234
 
 I developed this application after learning about a restaurant kitchen that was tracking and managing their daily food usage manually on paper. Eventually, they transfer their records into Excel to generate reports, which is time-consuming and prone to errors. This program aims to streamline and automate this process.
